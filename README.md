@@ -22,47 +22,6 @@ Agent Skill ภาษาไทยสำหรับพัฒนาและแ�
 
 `~` คือโฟลเดอร์ของผู้ใช้ เช่น `%USERPROFILE%` บน Windows ส่วน path แบบเฉพาะโปรเจกต์ให้นับจากราก repo ของโปรเจกต์ที่ต้องการใช้ Skill
 
-### ดาวน์โหลด ZIP
-
-1. บน GitHub เลือก **Code → Download ZIP** แล้วแตกไฟล์
-2. สร้างโฟลเดอร์ปลายทางตามตาราง แล้วคัดลอก `SKILL.md` กับ `references/` ไปไว้ข้างกันในโฟลเดอร์ `backend-api`
-3. เปิดเครื่องมือจากโปรเจกต์ ASP.NET Core แล้วตรวจว่าเจอ Skill ตามหัวข้อ [วิธีใช้งาน](#วิธีใช้งาน)
-
-### ติดตั้งด้วย Git บน Windows (PowerShell)
-
-รันจากรากของโปรเจกต์ที่จะใช้ Skill ตัวอย่างนี้ติดตั้งให้ Codex และ Copilot CLI ใช้ร่วมกันใน repo เดียว หากต้องการติดตั้งส่วนตัวสำหรับ Codex ให้ใช้ `$dest = Join-Path $HOME '.agents/skills/backend-api'` หรือเลือกโฟลเดอร์ตามตาราง
-
-```powershell
-$source = Join-Path ([System.IO.Path]::GetTempPath()) ('backend-api-' + [guid]::NewGuid())
-git clone https://github.com/panupongkongkate/backend-api-skill.git $source
-if ($LASTEXITCODE -ne 0) { throw 'Could not download backend-api' }
-
-$dest = '.agents/skills/backend-api'
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
-Copy-Item -LiteralPath (Join-Path $source 'SKILL.md') -Destination $dest -Force
-$refs = Join-Path $dest 'references'
-New-Item -ItemType Directory -Force -Path $refs | Out-Null
-Get-ChildItem -LiteralPath (Join-Path $source 'references') | ForEach-Object {
-    Copy-Item -LiteralPath $_.FullName -Destination $refs -Recurse -Force
-}
-```
-
-### ติดตั้งด้วย Git บน macOS / Linux
-
-รันจากรากของโปรเจกต์ที่จะใช้ Skill หากต้องการติดตั้งส่วนตัวสำหรับ Codex ให้ใช้ `dest="$HOME/.agents/skills/backend-api"`
-
-```sh
-source_dir=$(mktemp -d)
-git clone https://github.com/panupongkongkate/backend-api-skill.git "$source_dir" || exit 1
-
-dest='.agents/skills/backend-api'
-mkdir -p "$dest"
-cp "$source_dir/SKILL.md" "$dest/"
-cp -R "$source_dir/references" "$dest/"
-```
-
-สำหรับแชร์กับทีม ให้เพิ่มโฟลเดอร์ Skill ที่ติดตั้งไว้ใน repo ของโปรเจกต์ สำหรับอัปเดต ให้รันขั้นตอนติดตั้งอีกครั้งโดยใช้ปลายทางเดิม
-
 ## วิธีใช้งาน
 
 - **Codex:** พิมพ์ `$backend-api` หรือเรียกผ่าน `/skills` เช่น `$backend-api ช่วยเพิ่ม API สำหรับค้นหารายการสินค้า ถ้ามีทางเลือกสำคัญให้ถามพร้อมช้อยส์ก่อนแก้`
