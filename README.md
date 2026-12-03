@@ -36,4 +36,5 @@ Agent Skill ภาษาไทยสำหรับพัฒนาและแ�
 - [project-structure.md](references/project-structure.md) โครงสร้าง ASP.NET Core ที่ทีมใช้ร่วมกัน
 - [api-and-testing.md](references/api-and-testing.md) รูปแบบ API, การกำหนดสิทธิ์, `msgCode` และ test
 - [database-changes.md](references/database-changes.md) การส่งมอบ SQL หรือ migration ตามวิธีของโปรเจกต์
-- [diff-report.md](references/diff-report.md) วิธีสร้างรายงาน diff เมื่อผู้ใช้เลือกให้สร้าง
+- [- [security.md](references/security.md) แนวทางตรวจสิทธิ์ ขอบเขตข้อมูล log และการทดสอบ
+diff-report.md](references/diff-report.md) วิธีสร้างรายงาน diff เมื่อผู้ใช้เลือกให้สร้าง

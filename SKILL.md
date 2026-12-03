@@ -34,5 +34,6 @@ description: พัฒนาและแก้บั๊ก backend ของโ�
 
 - เมื่อเพิ่มหรือแก้ API, authorization, background job หรือ test ให้อ่าน [API และการทดสอบ](references/api-and-testing.md)
 - เมื่อเปลี่ยน data access, mapping, schema หรือข้อมูลที่ต้องปรับพร้อม deploy ให้อ่าน [การเปลี่ยนฐานข้อมูล](references/database-changes.md)
+- เมื่อเพิ่ม endpoint หรือแก้สิทธิ์ การค้นหา การส่งออกข้อมูล หรือ logging ให้อ่าน [แนวทางความปลอดภัย](references/security.md)
 - ตรวจ logging และ exception ของ flow ที่แก้ ห้ามใส่ข้อมูลส่วนบุคคลหรือรูปถ่ายลง text log รวมถึงข้อมูลรูปภาพแบบ base64
 - เก็บ Skill เป็นคู่มือวิธีทำงานของทีม ใช้ตัวอย่างสมมติและเก็บไฟล์อ้างอิงไว้ในโฟลเดอร์ Skill เดียวกัน ห้ามบันทึกแผนที่โค้ด รายละเอียดการเข้าถึงระบบ หรือค่าลับของโปรเจกต์จริง
